@@ -1,31 +1,30 @@
 import sys
 
-def calculate(marks):
+def calculate_result(name, marks):
     total = sum(marks)
-    percent = total / 5
+    percentage = total / 5
 
-    if min(marks) >= 35:
+    if all(mark >= 35 for mark in marks):
         result = "Pass"
     else:
         result = "Fail"
 
-    return total, percent, result
+    if percentage > 60:
+        eligibility = "Eligible"
+    else:
+        eligibility = "Ineligible"
+
+    return total, percentage, result, eligibility
 
 
 if __name__ == "__main__":
     name = sys.argv[1]
+    marks = list(map(int, sys.argv[2:7]))
 
-    marks = [
-        int(sys.argv[2]),
-        int(sys.argv[3]),
-        int(sys.argv[4]),
-        int(sys.argv[5]),
-        int(sys.argv[6])
-    ]
-
-    total, percent, result = calculate(marks)
+    total, percentage, result, eligibility = calculate_result(name, marks)
 
     print("Student Name:", name)
     print("Total Marks:", total)
-    print("Percentage:", percent)
+    print("Percentage:", percentage, "%")
     print("Result:", result)
+    print("Eligibility:", eligibility)

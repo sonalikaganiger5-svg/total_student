@@ -1,7 +1,14 @@
-from marks import calculate
+from marks import calculate_result
 
-def test_pass():
-    assert calculate([80, 70, 60, 90, 50]) == (350, 70.0, "Pass")
+def test_total_and_percentage():
+    total, percentage, result, eligibility = calculate_result("Ravi", [80, 70, 65, 90, 75])
+    assert total == 380
+    assert percentage == 76.0
 
-def test_fail():
-    assert calculate([80, 70, 30, 90, 50]) == (320, 64.0, "Fail")
+def test_result():
+    total, percentage, result, eligibility = calculate_result("Ravi", [80, 70, 65, 90, 75])
+    assert result == "Pass"
+
+def test_eligibility():
+    total, percentage, result, eligibility = calculate_result("Ravi", [50, 55, 60, 65, 50])
+    assert eligibility == "Ineligible"
