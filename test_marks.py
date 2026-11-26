@@ -1,4 +1,4 @@
-from marks.py import calculate
+from marks import calculate
 
 def test_pass():
     assert calculate([80, 70, 60, 90, 50]) == (350, 70.0, "Pass")
